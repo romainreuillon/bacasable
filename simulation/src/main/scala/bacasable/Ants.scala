@@ -39,7 +39,10 @@ object Ants:
       |  set y-index y-index + 1
       |]""".stripMargin
 
-  case class Setup(x: Int, y: Int, food: Seq[Seq[Double]], seed: Int = 42)
+  object Setup:
+    case class Food(x: Double, y: Double)
+
+  case class Setup(xSize: Int, ySize: Int, food: Seq[Setup.Food], seed: Int = 42)
   case class Result(positions: Seq[Seq[Double]], pheromones: Seq[Seq[Double]], food: Seq[Seq[Double]])
   case class Elevation(elevation: Seq[Seq[Double]])
 
@@ -53,8 +56,8 @@ object Ants:
         "set evaporation-rate 2",
         "set population 150",
         s"random-seed ${setup.seed}",
-        s"resize-world 0 ${setup.x} 0 ${setup.y}",
-        s"set food-positions ${arrayString(setup.food)}",
+        s"resize-world 0 ${setup.xSize} 0 ${setup.ySize}",
+        s"set food-positions ${arrayString(setup.food.map(f => Seq(f.x, f.y)))}",
         "setup-bac") //, "set acceleration " + args(1), "set deceleration " + args(2), "set max-patience " + args(3))
     val workspace = HeadlessWorkspace.newInstance
     workspace.open(model.getPath)

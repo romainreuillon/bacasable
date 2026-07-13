@@ -21,9 +21,9 @@ package bacasable
   val world = Seq.fill(100)(Seq.fill(100)(0.0))
 
   val setup = Ants.Setup(
-    x = 100,
-    y = 100,
-    food = Seq(Seq(20, 20), Seq(80, 80)),
+    xSize = 100,
+    ySize = 100,
+    food = Seq(Ants.Setup.Food(20, 20), Ants.Setup.Food(80, 80)),
     seed = 42
   )
 
