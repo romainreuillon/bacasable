@@ -60,7 +60,7 @@ object Ants:
         s"set food-positions ${arrayString(setup.food.map(f => Seq(f.x, f.y)))}",
         "setup-bac") //, "set acceleration " + args(1), "set deceleration " + args(2), "set max-patience " + args(3))
     val workspace = HeadlessWorkspace.newInstance
-    workspace.open(model.getPath)
+    workspace.open(model.getPath, false)
     for cmd <- initialize do workspace.command(cmd)
     Ants(workspace)
 
