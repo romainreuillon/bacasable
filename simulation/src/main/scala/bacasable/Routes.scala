@@ -46,7 +46,7 @@ object Routes:
 
   val setElevationEndpoint: PublicEndpoint[(Long, Ants.Elevation), String, Unit, Any] =
     endpoint.post
-      .in("ants" / "step")
+      .in("ants" / "set-elevation")
       .in(query[Long]("simulation"))
       .in(jsonBody[Ants.Elevation])
       .errorOut(stringBody)
@@ -89,4 +89,4 @@ class Endpoints:
 
       Ants.close(ants)
 
-  def all = Seq(loadServerEndpoint, stepServerEndpoint, closeServerEndpoint)
+  def all = Seq(loadServerEndpoint, stepServerEndpoint, setElevationServerEndpoint, closeServerEndpoint)
