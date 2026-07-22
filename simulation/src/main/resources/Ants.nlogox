@@ -78,7 +78,7 @@ to setup-nest
   let center-y (min-pycor + max-pycor) / 2
 
   set nest? (distancexy center-x center-y) < 5
-  set nest-scent 200 - distancexy center-x center-y
+  set nest-scent 10000 - distancexy center-x center-y
 end
 
 to setup-food
