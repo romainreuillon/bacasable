@@ -42,7 +42,7 @@ object Ants:
   object Setup:
     case class Food(x: Double, y: Double)
 
-  case class Setup(xSize: Int, ySize: Int, food: Seq[Setup.Food], seed: Int = 42)
+  case class Setup(xSize: Int, ySize: Int, minZ: Int, maxZ: Int, food: Seq[Setup.Food], seed: Int = 42)
   case class Result(positions: Seq[Seq[Double]], pheromones: Seq[Seq[Double]], food: Seq[Seq[Double]])
   case class Elevation(elevation: Seq[Seq[Double]])
 
@@ -62,12 +62,16 @@ object Ants:
     val workspace = HeadlessWorkspace.newInstance
     workspace.open(model.getPath, false)
     for cmd <- initialize do workspace.command(cmd)
-    Ants(workspace)
+    Ants(workspace, minZ = setup.minZ, maxZ = setup.maxZ)
 
   def setElevation(ants: Ants, elevation: Elevation) =
+    def normalizedElevation =
+      val range = ants.maxZ - ants.minZ
+      elevation.elevation.map(_.map(e => (e - ants.minZ) / range))
+
     val cmd  =
       s"""
-        |let elevation-map ${arrayString(elevation.elevation)}
+        |let elevation-map ${arrayString(normalizedElevation)}
         |$elevationSet""".stripMargin
 
     ants.workspace.command(cmd)
@@ -83,5 +87,5 @@ object Ants:
   def close(ants: Ants): Unit =
     ants.workspace.dispose()
 
-case class Ants(workspace: HeadlessWorkspace)
+case class Ants(workspace: HeadlessWorkspace, minZ: Int, maxZ: Int)
 
